@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#f3efe7"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#c1502e" stroke-width="1.5"/>
+  <text x="50%" y="50%" dy="0.34em" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-size="36" font-style="italic"
+        font-weight="600" fill="#16130f">D</text>
+</svg>

@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   STUDIO — Editorial design system
+   Warm paper + ink + a single terracotta accent.
+   Light & dark themes via [data-theme] on <html>.
+   Matte, typographic, gallery-like — no glass, no neon.
+   ============================================================ */
+
+:root,
+[data-theme='light'] {
+  --bg: 243 239 231;       /* warm bone paper   */
+  --surface: 250 247 241;  /* lighter card paper */
+  --fg: 22 19 15;          /* near-black warm ink */
+  --muted: 92 84 72;       /* taupe body text   */
+  --faint: 150 142 130;    /* faint captions    */
+  --line: 214 206 193;     /* hairline rules    */
+  --accent: 193 80 46;     /* terracotta / sienna */
+  --accent-2: 31 111 107;  /* deep teal (secondary) */
+}
+
+[data-theme='dark'] {
+  --bg: 20 17 13;          /* warm charcoal     */
+  --surface: 28 24 19;     /* raised charcoal   */
+  --fg: 236 229 216;       /* warm off-white    */
+  --muted: 171 162 147;
+  --faint: 108 100 88;
+  --line: 58 51 42;
+  --accent: 226 106 66;    /* brighter sienna on dark */
+  --accent-2: 90 182 174;
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans;
+    overflow-x: hidden;
+    /* Smooth theme transition */
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.22);
+    color: rgb(var(--fg));
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  /* Subtle, theme-aware scrollbar */
+  ::-webkit-scrollbar {
+    width: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--line));
+    border-radius: 99px;
+    border: 3px solid rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--accent) / 0.6);
+  }
+}
+
+@layer components {
+  /* ---- Layout ---- */
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8;
+  }
+  .section {
+    @apply container-page py-24 md:py-36;
+  }
+
+  /* ---- Eyebrow label: mono, uppercase, with a tick mark ---- */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.22em] text-muted;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply inline-block h-px w-7 bg-accent;
+  }
+
+  /* ---- Display heading helper ---- */
+  .h-display {
+    @apply font-display font-medium leading-[0.98] tracking-tightest text-fg;
+  }
+
+  /* ---- Buttons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3
+           text-sm font-medium text-bg transition-all duration-300 hover:-translate-y-0.5;
+    box-shadow: 0 8px 24px -12px rgb(var(--accent) / 0.9);
+  }
+  .btn:hover {
+    box-shadow: 0 14px 32px -12px rgb(var(--accent));
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-transparent
+           px-6 py-3 text-sm font-medium text-fg transition-all duration-300
+           hover:-translate-y-0.5 hover:border-fg/40 hover:bg-fg/[0.03];
+  }
+  .btn-icon {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-fg
+           transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent;
+  }
+
+  /* ---- Cards: paper surfaces, hairline border, soft lift ---- */
+  .card {
+    @apply relative rounded-2xl border border-line bg-surface p-7 shadow-soft transition-all duration-500;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-fg/20 hover:shadow-lift;
+  }
+
+  /* ---- Tag / chip ---- */
+  .tag {
+    @apply inline-flex items-center rounded-full border border-line px-3 py-1 font-mono text-xs text-muted;
+  }
+
+  /* ---- Hairline rule ---- */
+  .rule {
+    @apply h-px w-full bg-line;
+  }
+
+  /* ---- Animated underline link ---- */
+  .link-underline {
+    @apply relative inline-block text-fg transition-colors hover:text-accent;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-accent transition-transform duration-300;
+  }
+  .link-underline:hover::after {
+    @apply origin-left scale-x-100;
+  }
+
+  /* ---- Big editorial section index number ---- */
+  .index-num {
+    @apply font-mono text-sm text-faint;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Paper grain overlay */
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Mask helpers for marquee edges */
+  .mask-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

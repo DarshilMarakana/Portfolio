@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3efe7" />
+    <meta
+      name="description"
+      content="Darshil Marakana — Full-Stack Developer. An editorial portfolio with an interactive 3D centerpiece."
+    />
+    <meta property="og:title" content="Darshil Marakana — Full-Stack Developer" />
+    <meta property="og:description" content="Building considered, durable software for the web." />
+    <meta property="og:type" content="website" />
+
+    <!-- Set theme before paint to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var url = new URL(window.location.href);
+          var q = url.searchParams.get('theme'); // optional ?theme=dark|light override
+          var t = q === 'dark' || q === 'light' ? q : localStorage.getItem('theme');
+          if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = t;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+
+    <!-- Fonts: Fraunces (editorial serif) + Inter (body) + Space Mono (labels) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Darshil Marakana — Full-Stack Developer</title>
+    <script type="module" crossorigin src="/assets/index-CtIgdEgw.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/three-C42fKEc1.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-iQiYQjmG.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
